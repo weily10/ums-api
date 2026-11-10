@@ -11,7 +11,7 @@ const udnData = new Schema(
     udnVisitingMembers: { type: Number, default: 0 },   // UDN 到站會員數
     pageViews: { type: Number, default: 0 },            // 瀏覽量
   },
-  { timestamps: true }
+   { collection: 'udn-data'}
 );
 
 export const UdnData = model("UdnData", udnData);
