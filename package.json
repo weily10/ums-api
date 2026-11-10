@@ -5,9 +5,9 @@
   "description": "Express 5 REST API for the UMS Vue portfolio project",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch --env-file=.env.development src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "node --env-file=.env.production dist/server.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
