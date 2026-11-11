@@ -5,6 +5,9 @@ import { errorHandler } from "./middleware/error-handler";
 import { notFoundHandler } from "./middleware/not-found";
 import { healthRouter } from "./routes/health.routes";
 import { udnDataRouter } from "./routes/udn-data.routes";
+import { adsRouter } from "./routes/ads.routes"
+
+
 
 const app = express();
 
@@ -26,7 +29,8 @@ app.get("/", (_req, res) => {
 });
 
 app.use("/api/health", healthRouter);
-app.use("/api/udn-data", udnDataRouter)
+app.use("/api/udn-data", udnDataRouter);
+app.use("/api/ads-data",adsRouter)
 
 app.use(notFoundHandler);
 app.use(errorHandler);
