@@ -1,5 +1,5 @@
 
-import { Schema, model } from "mongoose";
+import { Schema, model, InferSchemaType, Types } from "mongoose";
 
 const adsData = new Schema(
     {
@@ -24,5 +24,9 @@ const adsData = new Schema(
     },
     { collection: 'ads' }
 );
+
+export type AdsDataType = InferSchemaType<typeof adsData>;
+
+export type AdsDataDto = AdsDataType & { _id: Types.ObjectId };
 
 export const AdsData = model("AdsData", adsData);
