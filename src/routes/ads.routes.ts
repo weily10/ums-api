@@ -33,9 +33,14 @@ router.get("/", async (
     } catch (err) {
         next(err);
     }
- 
-
-    
 });
+
+
+router.put(":id/delete", async (
+    req: Request<{ id: string }>,
+    res: Response,
+    next: NextFunction
+) => {
+ })
 
 export { router as adsRouter };
