@@ -2,6 +2,8 @@ import { Router, Request, Response, NextFunction } from "express";
 import { AdsData, AdsDataDto } from '../models/ads-data'
 import { ItemsQuery, PagedResult } from "../types/pagination";
 import { parsePagination } from "../utils/pagination";
+import { isValidObjectId } from "mongoose";
+
 
 const router = Router();
 const DEFAULT_PAGE_SIZE = 10;
@@ -14,7 +16,7 @@ router.get("/", async (
     next: NextFunction) => {
     try {
         const { page, pageSize, offset } = parsePagination(req.query);
-        const filter = {};
+        const filter = { isActive: { $ne: false } };
         const [rows, totalItems] = await Promise.all([
             AdsData.find(filter)
                 .sort({ itemNo: 1, _id: 1 }) // _id as tie-breaker keeps pages stable
@@ -36,11 +38,30 @@ router.get("/", async (
 });
 
 
-router.put(":id/delete", async (
+router.put("/:id/delete", async (
     req: Request<{ id: string }>,
     res: Response,
     next: NextFunction
 ) => {
- })
+    try {
+        const { id } = req.params;
+        if (!isValidObjectId(id)) {
+            return res.status(400).json({ message: "Invalid id" });
+        }
+
+        const ad = await AdsData.findByIdAndUpdate(
+            id,
+            { $set: { isActive: false } },
+            { new: true}
+        ).lean<AdsDataDto>();
+
+         
+
+        if (!ad) return res.status(404).json({ message: "Not found" });
+        res.json(ad);
+    } catch (err) {
+        next(err)
+    }
+})
 
 export { router as adsRouter };

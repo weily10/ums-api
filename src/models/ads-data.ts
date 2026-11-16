@@ -19,7 +19,8 @@ const adsData = new Schema(
         mobileList: { type: String, default: "N/A" },             // 手機名單
         mobileListStatus: { type: String, default: "N/A" },       // 手機名單狀態
         createdBy: { type: String, default: "" },                 // 建檔人
-        createdAt: { type: Date, default: Date.now },             // 建檔日期
+        createdAt: { type: Date, default: Date.now },               // 建檔日期
+        isActive: { type: Boolean, default: false },             
         actions: { type: Schema.Types.Mixed, default: null },     // 功能
     },
     { collection: 'ads' }
