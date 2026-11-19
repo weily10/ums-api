@@ -3,7 +3,7 @@ import { Schema, model, InferSchemaType, Types } from "mongoose";
 
 const adsData = new Schema(
     {
-        itemNo: { type: Number, required: true },                 // 項次
+        itemNo: { type: Number, required: true, unique: true },                 // 項次
         code: { type: Number, required: true, unique: true },     // 編號
         topicName: { type: String, required: true },              // 主題名稱
         topicTag: { type: String, default: "" },                  // 主題標籤

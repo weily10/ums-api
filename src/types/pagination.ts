@@ -9,4 +9,6 @@ export interface PagedResult<T> {
 export interface ItemsQuery {
   page?: string;
   pageSize?: string;
+  topicName?:string;
+  code?:string;
 }
