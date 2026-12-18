@@ -6,6 +6,7 @@ import { notFoundHandler } from "./middleware/not-found";
 import { healthRouter } from "./routes/health.routes";
 import { udnDataRouter } from "./routes/udn-data.routes";
 import { adsRouter } from "./routes/ads.routes"
+import { authRouter } from "./routes/auth.routes"
 
 
 
@@ -30,7 +31,8 @@ app.get("/", (_req, res) => {
 
 app.use("/api/health", healthRouter);
 app.use("/api/udn-data", udnDataRouter);
-app.use("/api/ads-data",adsRouter);
+app.use("/api/ads-data", adsRouter);
+app.use("/api/auth", authRouter);
 
 
 app.use(notFoundHandler);
